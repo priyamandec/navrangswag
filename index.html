@@ -19,15 +19,26 @@
 html,body{margin:0;height:100%;background:#3B1452;overflow:hidden}
 #ld{position:fixed;inset:0;display:grid;place-items:center;color:#E9CF86;font:italic 22px Georgia,serif;letter-spacing:.06em}
 #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F8F4EB}
+#fb{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:none;z-index:5;background:#3B1452;color:#E9CF86;border:1px solid #C9A24A;border-radius:999px;padding:13px 20px;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="ld">Navrang Swag…</div>
 <iframe id="app" title="Navrang Swag" allow="camera; clipboard-write; web-share; fullscreen"></iframe>
+<a id="fb" href="#">App nahi khula? Yahan dabaiye ➜</a>
 <script>
 var APP='https://script.google.com/macros/s/AKfycbyMI5OI6tJKumA5Fdqn4LERxRzEXs_HaOAx5lCG_THipmrlqq3C_p1xYD9Tfprjfao9/exec';
 var ok=/^\?((login=(guest|admin|team))|prog=1|f=submit|demo=try)$/.test(location.search)?location.search:'';
-document.getElementById('app').src=APP+ok;
+var URL_=APP+ok, done=false, K='navrang-direct';
+function direct(){try{localStorage.setItem(K,'1')}catch(e){}location.replace(URL_)}
+var fb=document.getElementById('fb');fb.href=URL_;fb.onclick=function(e){e.preventDefault();direct()};
+var mem=false;try{mem=localStorage.getItem(K)==='1'}catch(e){}
+if(mem){location.replace(URL_)}else{
+  window.addEventListener('message',function(e){if(e.data&&e.data.navrang==='ok'&&!done){done=true;fb.style.display='none';try{localStorage.removeItem(K)}catch(x){}}});
+  document.getElementById('app').src=URL_;
+  setTimeout(function(){if(!done)fb.style.display='block'},7000);
+  setTimeout(function(){if(!done)direct()},16000);
+}
 </script>
 </body>
 </html>
